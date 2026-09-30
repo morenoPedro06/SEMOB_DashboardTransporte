@@ -1,0 +1,70 @@
+name: Especificação de Requisito (RF / RNF)
+description: Cadastrar um Requisito Funcional ou Não Funcional no catálogo do sistema.
+title: "[RF00] O sistema deve "
+labels: ["requisito"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este formulário para registrar uma especificação de escopo. **Não** use para tarefas de código (crie *Sub-issues* dentro deste cartão após salvá-lo).
+
+  - type: input
+    id: codigo
+    attributes:
+      label: Código Identificador
+      description: Informe o ID único do requisito para rastreabilidade.
+      placeholder: "Ex: RF01, RNF04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Categoria do Requisito
+      options:
+        - Requisito Funcional (RF)
+        - Requisito Não Funcional (RNF)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade (MoSCoW)
+      description: Nível de criticidade para a entrega do sistema.
+      options:
+        - Must Have (Essencial / Bloqueante)
+        - Should Have (Importante)
+        - Could Have (Desejável)
+        - Won't Have (Fora do escopo atual)
+    validations:
+      required: true
+
+  - type: textarea
+    id: declaracao
+    attributes:
+      label: Declaração do Requisito
+      description: Descreva de forma clara e atômica o comportamento ou restrição esperada.
+      placeholder: "O sistema deve..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de Aceite / Métricas de Verificação
+      description: Condições objetivas para validar que este requisito foi atendido (ou limites mensuráveis no caso de RNF, como tempo de resposta).
+      value: |
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Regras de Negócio ou Dependências
+      description: Cite outros requisitos (ex: #12, RF02) ou regras de domínio relacionadas.
+      placeholder: "Depende do RF01; Regra RN03..."
+    validations:
+      required: false
