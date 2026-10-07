@@ -1,74 +1,75 @@
-# Dynamometer Post-Processing Agent
+# SEMOB-SCS — Dashboard de Operação de Transporte
 
-Sistema de pós-processamento de dados de testes de dinamômetro, desenvolvido como parte do **Projeto Integrador Interdisciplinar (PII)** do Instituto Mauá de Tecnologia.
+Projeto Integrador Interdisciplinar (TTI206) desenvolvido pelo Instituto Mauá de Tecnologia em parceria com a Secretaria de Mobilidade Urbana de São Caetano do Sul (SEMOB-SCS).
 
-O projeto tem como objetivo facilitar a análise de dados de testes de dinamômetro, reduzindo tarefas manuais, organizando as informações e auxiliando engenheiros na identificação de problemas e anomalias nos dados.
+## Sobre o projeto
+
+A SEMOB-SCS busca modernizar a gestão e a fiscalização do sistema de transporte público municipal.
+
+Atualmente, informações da operação da frota são recebidas por meio de relatórios estáticos enviados por e-mail, dificultando a visualização consolidada dos dados e a identificação rápida de possíveis anomalias.
+
+O projeto propõe o desenvolvimento de um **dashboard interativo de operação de transporte**, centralizando informações relevantes para acompanhamento da operação.
 
 ## Objetivo
 
-Desenvolver uma aplicação capaz de:
+Desenvolver uma solução de software capaz de apresentar de forma clara e consolidada os dados da operação do transporte público municipal, auxiliando a SEMOB no acompanhamento dos indicadores e na tomada de decisão.
 
-* Importar dados de testes em arquivos `.xlsx` e `.csv`;
-* Mapear tags técnicas para variáveis de engenharia;
-* Gerar gráficos para análise dos testes;
-* Verificar a qualidade e integridade dos dados;
-* Comparar resultados com dados históricos;
-* Auxiliar na identificação de possíveis problemas nos testes.
+## Dados previstos
 
-## Principais funcionalidades
+A proposta inicial considera a visualização de informações como:
 
-### Importação de dados
+- Quilometragem;
+- Quantidade de viagens;
+- Passageiros pagantes;
+- Passageiros não pagantes;
+- Informações financeiras.
 
-Permitir a entrada de arquivos provenientes dos testes de dinamômetro.
+Os dados deverão ser analisados em diferentes períodos, incluindo visões:
 
-### Mapeamento de variáveis
+- Diária;
+- Semanal;
+- Mensal.
 
-Relacionar as tags utilizadas nos arquivos de teste às respectivas variáveis de engenharia.
+## Problema
 
-### Visualização
+O formato atual dos dados dificulta:
 
-Gerar diferentes tipos de gráficos para facilitar a interpretação dos dados:
+- A visualização consolidada da operação;
+- A identificação rápida de anomalias;
+- A comparação das informações;
+- A apresentação dos dados para gestores.
 
-* Torque e Potência;
-* Gráficos 2D filtrados.
+## Solução proposta
 
-### Data Health
+O sistema terá como objetivo transformar os dados existentes em uma interface visual e interativa, permitindo que os usuários consultem os principais indicadores da operação de transporte.
 
-Verificar automaticamente possíveis problemas nos dados, como:
+## Dashboard
 
-* Valores ausentes;
-* Falhas ou intervalos nos dados;
-* Canais congelados;
-* Valores fora dos limites esperados;
-* Perda de sinal de sensores.
+O protótipo da aplicação será desenvolvido considerando uma interface simples, clara e orientada à visualização de indicadores de transporte.
 
-### Troubleshooting
-
-Auxiliar o engenheiro na análise de anomalias encontradas e na investigação de possíveis causas.
+As telas e funcionalidades definitivas serão refinadas após o levantamento dos requisitos específicos junto à SEMOB e aos responsáveis pelos dados.
 
 ## Tecnologias
 
-* **Dart**
-* **Flutter**
-* **Git**
+As tecnologias definitivas serão definidas durante a etapa de levantamento e planejamento técnico do projeto.
 
-A aplicação será desenvolvida com foco em utilização local, considerando os requisitos de segurança e privacidade dos dados.
+## Status
 
-## Projeto
+Atualmente o projeto encontra-se na etapa de levantamento de requisitos e definição da solução.
 
-**Projeto Integrador Interdisciplinar — Instituto Mauá de Tecnologia**
+## Parceiro
 
-**Projeto:** Dynamometer Post-Processing Agent
+**Secretaria de Mobilidade Urbana de São Caetano do Sul — SEMOB-SCS**
 
-**Período:** 2026-2
+## Instituição
+
+**Instituto Mauá de Tecnologia**
+
+Projeto Integrador Interdisciplinar — TTI206  
+2026-2
 
 ## Equipe
 
-* Pedro Moreno
-* Guilherme Grigoletto Visone
-* Lucas Bassi da Silva
-
-
-**Em desenvolvimento**
-
-O projeto encontra-se em fase de desenvolvimento do protótipo e implementação das funcionalidades previstas no escopo.
+- Pedro Moreno
+- Lucas de Bassi Silva
+- Guilherme Grigoletto Visone
