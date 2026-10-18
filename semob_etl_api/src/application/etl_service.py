@@ -88,7 +88,7 @@ class ETLService:
     def _process_fcv(self, rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         docs = []
         for row in rows:
-            iso_date = DataSanitizer.parse_date_br(row.get("Data", ""))
+            iso_date = DataSanitizer.parse_date_to_iso(row.get("Data", ""))
             if not iso_date:
                 continue
 
@@ -126,7 +126,7 @@ class ETLService:
     def _process_resumo_faixa_horaria(self, rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         grouped = {}
         for row in rows:
-            iso_date = DataSanitizer.parse_date_br(row.get("Data", ""))
+            iso_date = DataSanitizer.parse_date_to_iso(row.get("Data", ""))
             if not iso_date:
                 continue
 
@@ -152,7 +152,7 @@ class ETLService:
     def _process_resumo_linhas(self, rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         docs = []
         for row in rows:
-            iso_date = DataSanitizer.parse_date_br(row.get("Data", ""))
+            iso_date = DataSanitizer.parse_date_to_iso(row.get("Data", ""))
             linha = row.get("Linha", "").strip().zfill(2)
             if not iso_date or not linha:
                 continue
@@ -169,7 +169,7 @@ class ETLService:
     def _process_partidas_por_linha(self, rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         grouped = {}
         for row in rows:
-            iso_date = DataSanitizer.parse_date_br(row.get("Data", ""))
+            iso_date = DataSanitizer.parse_date_to_iso(row.get("Data", ""))
             linha = row.get("Linha", "").strip().zfill(2)
             if not iso_date or not linha:
                 continue
