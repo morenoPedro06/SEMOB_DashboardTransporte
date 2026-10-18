@@ -1,0 +1,44 @@
+# ==========================================
+# PYTHON & PYTEST
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+
+# ==========================================
+# AMBIENTE VIRTUAL (VENV)
+# ==========================================
+venv/
+ENV/
+env/
+SEMOB_DashboardTransporte/semob_etl_api/venv/
+
+# ==========================================
+# DADOS LOCAIS E TEMPORÁRIOS DE ETL (I/O)
+# ==========================================
+data/raw_temp/
+data/processed/
+*.log
+
+# ==========================================
+# IDEs E CONFIGURAÇÕES DE EDITOR (VS Code)
+# ==========================================
+.idea/
+# Nota: Se quiser versionar as configurações do workspace (como o settings.json que ajustamos), 
+# comente ou remova a linha abaixo. Caso queira manter isolado por máquina, deixe ativa:
+#.vscode/
+!.vscode/settings.json
+
+# ==========================================
+# SISTEMA OPERACIONAL
+# ==========================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini

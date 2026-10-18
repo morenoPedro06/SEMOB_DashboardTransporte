@@ -1,0 +1,13 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/semob_etl_api/venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/semob_etl_api",
+        "${workspaceFolder}/semob_etl_api/src"
+    ],
+    "python.testing.pytestArgs": [
+        "semob_etl_api/tests"
+    ],
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.terminal.activateEnvironment": true
+}
