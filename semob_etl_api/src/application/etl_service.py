@@ -3,7 +3,7 @@ from pathlib import Path
 
 # Importamos as regras de negócio e ferramentas limpas do nosso Domínio
 from src.domain.sanitizers import DataSanitizer
-from src.domain.entities import TipoRelatorio, DetectorRelatorio
+from src.domain.entities import ReportType as TipoRelatorio, ReportDetector as DetectorRelatorio
 from src.infrastructure.parsers import SmartReportParser
 
 class ETLService:
@@ -66,7 +66,7 @@ class ETLService:
     def _process_resumo_geral(self, rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         docs = []
         for row in rows:
-            iso_date = DataSanitizer.parse_date_br(row.get("Data", ""))
+            iso_date = DataSanitizer.parse_date_to_iso(row.get("Data", ""))
             if not iso_date:
                 continue # Pula linhas como "Total Geral"
 

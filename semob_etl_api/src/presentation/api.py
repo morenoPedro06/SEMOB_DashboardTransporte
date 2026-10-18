@@ -5,7 +5,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 # Imports das nossas camadas (DDD)
-from src.infrastructure.mongo_repository import MongoRepository
+from src.infrastructure.mongo_repository import SemobMongoRepository
 from src.infrastructure.parsers import SmartReportParser
 from src.application.etl_service import ETLService
 
@@ -26,7 +26,7 @@ app.add_middleware(
 )
 
 # Inicializamos o repositório do MongoDB (Singleton)
-repo = MongoRepository()
+repo = SemobMongoRepository()
 
 @app.on_event("startup")
 async def startup_event():
