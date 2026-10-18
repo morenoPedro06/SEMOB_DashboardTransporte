@@ -3,7 +3,7 @@ from pathlib import Path
 
 # Importamos as regras de negócio e ferramentas limpas do nosso Domínio
 from src.domain.sanitizers import DataSanitizer
-from src.domain.entities import ReportType as TipoRelatorio, ReportDetector as DetectorRelatorio
+from src.domain.entities import ReportType, ReportDetector
 from src.infrastructure.parsers import SmartReportParser
 
 class ETLService:
@@ -26,29 +26,29 @@ class ETLService:
 
         # Identifica o tipo do relatório pelos cabeçalhos da primeira linha
         cabecalhos = list(rows[0].keys())
-        tipo = DetectorRelatorio.identificar_por_cabecalho(cabecalhos)
+        tipo = ReportDetector.identificar_por_cabecalho(cabecalhos)
 
         docs = []
         colecao_destino = "consolidado_diario" # Coleção padrão
 
         # Roteamento baseado no tipo detectado
-        if tipo == TipoRelatorio.RESUMO_GERAL:
+        if tipo == ReportType.RESUMO_GERAL:
             docs = self._process_resumo_geral(rows)
             
-        elif tipo == TipoRelatorio.FCV:
+        elif tipo == ReportType.FCV:
             docs = self._process_fcv(rows)
             
-        elif tipo == TipoRelatorio.PASSAGEIROS:
+        elif tipo == ReportType.PASSAGEIROS:
             docs = self._process_passageiros(rows)
             
-        elif tipo == TipoRelatorio.FAIXA_HORARIA_RESUMO:
+        elif tipo == ReportType.FAIXA_HORARIA_RESUMO:
             docs = self._process_resumo_faixa_horaria(rows)
             
-        elif tipo == TipoRelatorio.RESUMO_LINHAS:
+        elif tipo == ReportType.RESUMO_LINHAS:
             docs = self._process_resumo_linhas(rows)
             colecao_destino = "operacao_linhas"
             
-        elif tipo == TipoRelatorio.FAIXA_HORARIA_LINHAS:
+        elif tipo == ReportType.FAIXA_HORARIA_LINHAS:
             docs = self._process_partidas_por_linha(rows)
             colecao_destino = "operacao_linhas"
             
