@@ -5,7 +5,6 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 # Imports das nossas camadas (DDD)
-# OBS: Se você manteve a pasta como 'infraestructure' com 'e', ajuste aqui!
 from src.infrastructure.mongo_repository import MongoRepository
 from src.infrastructure.parsers import SmartReportParser
 from src.application.etl_service import ETLService
