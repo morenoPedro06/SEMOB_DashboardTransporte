@@ -62,12 +62,6 @@ class ETLService:
             "docs": docs
         }
 
-    # =========================================================================
-    # FUNÇÕES PRIVADAS DE TRANSFORMAÇÃO DE CADA RELATÓRIO
-    # Nota: Usamos "ponto" (dot notation) nas chaves como "frota.veiculos_total".
-    # Isso instrui o MongoDB a fazer um MERGE (atualizar só esse campo) em vez 
-    # de apagar o objeto inteiro quando o MongoRepository fizer o Upsert com $set.
-    # =========================================================================
 
     def _process_resumo_geral(self, rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         docs = []
