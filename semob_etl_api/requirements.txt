@@ -1,0 +1,14 @@
+# Dependências de execução do semob_etl_api.
+# Versões conferidas com o venv do projeto (venv/Lib/site-packages).
+fastapi==0.145.0
+uvicorn[standard]==0.54.0      # [standard] traz websockets/httptools — necessário para o /ws/sync
+python-multipart==0.0.32       # upload de arquivos (File/UploadFile) no /admin/ingest
+pymongo==4.19.0
+python-dotenv>=1.0,<2.0        # pacote certo (não confundir com o obsoleto "dotenv")
+watchdog==6.0.0
+requests==2.34.2
+beautifulsoup4==4.15.0         # parser dos relatórios HTML (src/infrastructure/parsers.py)
+
+# Login sem banco de usuários (allowlist criptografada + validação de e-mail)
+cryptography>=42.0,<44.0
+email-validator>=2.0,<3.0      # necessário para pydantic.EmailStr
