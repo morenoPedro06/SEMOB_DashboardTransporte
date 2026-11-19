@@ -16,8 +16,8 @@ class LineSummaryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = onGlass ? AppColors.onGlassPrimary : AppColors.textPrimary;
-    final mutedColor = onGlass ? AppColors.onGlassMuted : AppColors.textMuted;
+    final titleColor = onGlass ? AppColors.textPrimary : AppColors.textPrimary;
+    final mutedColor = onGlass ? AppColors.textMuted : AppColors.textMuted;
     final dividerColor = onGlass ? AppColors.glassBorder : AppColors.border;
 
     if (lines.isEmpty) {

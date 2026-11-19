@@ -24,10 +24,10 @@ class DemandChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final totalColor = onGlass ? AppColors.chartOnGlassTotal : AppColors.chartTotal;
-    final pagantesColor = onGlass ? AppColors.chartOnGlassPagantes : AppColors.chartPagantes;
-    final gratuidadeColor = onGlass ? AppColors.chartOnGlassGratuidade : AppColors.chartGratuidade;
-    final legendTextColor = onGlass ? AppColors.onGlassPrimary : AppColors.textPrimary;
+    final totalColor = onGlass ? AppColors.chartTotal : AppColors.chartTotal;
+    final pagantesColor = onGlass ? AppColors.chartPagantes : AppColors.chartPagantes;
+    final gratuidadeColor = onGlass ? AppColors.chartGratuidade : AppColors.chartGratuidade;
+    final legendTextColor = onGlass ? AppColors.textPrimary : AppColors.textPrimary;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,9 +39,9 @@ class DemandChart extends StatelessWidget {
               totalColor: totalColor,
               pagantesColor: pagantesColor,
               gratuidadeColor: gratuidadeColor,
-              axisColor: onGlass ? AppColors.onGlassFaint : AppColors.border,
-              labelColor: onGlass ? AppColors.onGlassMuted : AppColors.textMuted,
-              valueLabelColor: onGlass ? AppColors.onGlassPrimary : AppColors.textPrimary,
+              axisColor: onGlass ? AppColors.border : AppColors.border,
+              labelColor: onGlass ? AppColors.textMuted : AppColors.textMuted,
+              valueLabelColor: onGlass ? AppColors.textPrimary : AppColors.textPrimary,
               showValueLabels: showValueLabels,
             ),
             child: const SizedBox.expand(),

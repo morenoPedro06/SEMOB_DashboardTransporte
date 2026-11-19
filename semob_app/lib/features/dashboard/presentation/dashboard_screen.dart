@@ -41,7 +41,7 @@ class DashboardScreen extends StatelessWidget {
 
             return AppBackground(
               child: Scaffold(
-                backgroundColor: Colors.transparent,
+                backgroundColor: Colors.white,
                 extendBodyBehindAppBar: true,
                 appBar: AppNavBar(
                   active: AppSection.dashboard,
@@ -55,7 +55,7 @@ class DashboardScreen extends StatelessWidget {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                           )
-                        : const Icon(Icons.sync, color: AppColors.onGlassPrimary),
+                        : const Icon(Icons.sync, color: AppColors.textPrimary),
                     onPressed: controller.isSyncing ? null : controller.sync,
                   ),
                 ),
@@ -129,7 +129,7 @@ class _DashboardBody extends StatelessWidget {
     ];
 
     return SingleChildScrollView(
-      padding: EdgeInsets.all(compact ? 16 : 32),
+      padding: EdgeInsets.all(compact ? 16 : 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -145,7 +145,7 @@ class _DashboardBody extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Secretaria de Mobilidade Urbana · ${controller.syncStatusMessage}',
-            style: const TextStyle(fontSize: 13, color: AppColors.onGlassMuted),
+            style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
           ),
           SizedBox(height: compact ? 20 : 28),
           if (compact)
@@ -155,7 +155,7 @@ class _DashboardBody extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 1.3,
+              childAspectRatio: 1.55,
               children: [for (final kpi in kpis) GlassCard(padding: EdgeInsets.zero, child: kpi)],
             )
           else
@@ -169,7 +169,7 @@ class _DashboardBody extends StatelessWidget {
             ),
           SizedBox(height: compact ? 20 : 28),
           SizedBox(
-            height: compact ? 520 : 560,
+            height: compact ? 520 : 480,
             child: GlassCard(
               padding: const EdgeInsets.all(24),
               child: DashboardFocusPanel(

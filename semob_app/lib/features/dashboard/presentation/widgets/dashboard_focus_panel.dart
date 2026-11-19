@@ -45,7 +45,7 @@ class DashboardFocusPanel extends StatelessWidget {
                   fontFamily: 'Lexend',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
-                  color: AppColors.onGlassPrimary,
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),
@@ -82,7 +82,7 @@ class _FocusToggle extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: AppColors.glassBorder),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -126,20 +126,20 @@ class _FocusButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? AppColors.glassFill : Colors.transparent,
+          color: selected ? const Color(0xFFFFFFFF) : Colors.transparent,
           borderRadius: BorderRadius.circular(7),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: AppColors.onGlassPrimary),
+            Icon(icon, size: 16, color: AppColors.textPrimary),
             const SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-                color: AppColors.onGlassPrimary,
+                color: AppColors.textPrimary,
               ),
             ),
           ],
@@ -179,7 +179,7 @@ class _GraficoView extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Switch(value: excludeWeekends, onChanged: onExcludeWeekendsChanged),
-                const Text('Sem fins de semana', style: TextStyle(fontSize: 12, color: AppColors.onGlassMuted)),
+                const Text('Sem fins de semana', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
               ],
             ),
           ],
@@ -211,7 +211,7 @@ class _StatChip extends StatelessWidget {
           children: [
             Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
             const SizedBox(width: 6),
-            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.onGlassMuted, letterSpacing: 0.4)),
+            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textMuted, letterSpacing: 0.4)),
           ],
         ),
         const SizedBox(height: 2),
@@ -221,7 +221,7 @@ class _StatChip extends StatelessWidget {
             fontFamily: 'Lexend',
             fontWeight: FontWeight.w700,
             fontSize: 22,
-            color: AppColors.onGlassPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
       ],

@@ -4,13 +4,10 @@ import 'application/services/semob_sync_application_service.dart';
 import 'core/design/app_colors.dart';
 import 'core/design/app_nav_bar.dart';
 import 'domain/entities/semob_entities.dart';
-import 'features/comparison/presentation/comparison_controller.dart';
-import 'features/comparison/presentation/comparison_screen.dart';
+
 import 'features/dashboard/presentation/dashboard_controller.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
-import 'features/import/infrastructure/http_file_import_service.dart';
-import 'features/import/presentation/import_controller.dart';
-import 'features/import/presentation/import_screen.dart';
+
 import 'infrastructure/repos/semob_sync_repository.dart';
 
 /// Decide o modo de execução por CAPACIDADE da plataforma, uma vez, no
@@ -75,10 +72,6 @@ class _RootNavigatorState extends State<_RootNavigator> {
     initialMode: _mode,
   )..initialize();
   late final _dashboardController = DashboardController(service: _service);
-  late final _importController = ImportController(
-    service: HttpFileImportService(apiBaseUrl: _repository.apiBaseUrl),
-  );
-  late final _comparisonController = ComparisonController(service: _service);
 
   AppSection _active = AppSection.dashboard;
 
@@ -87,7 +80,6 @@ class _RootNavigatorState extends State<_RootNavigator> {
   @override
   void dispose() {
     _dashboardController.dispose();
-    _comparisonController.dispose();
     _service.dispose();
     _repository.dispose();
     super.dispose();
@@ -101,16 +93,6 @@ class _RootNavigatorState extends State<_RootNavigator> {
           key: const ValueKey('dashboard'),
           child: DashboardScreen(controller: _dashboardController, onNavigate: _onNavigate),
         ),
-        if (_active == AppSection.comparacao)
-          MaterialPage(
-            key: const ValueKey('comparison'),
-            child: ComparisonScreen(controller: _comparisonController, onNavigate: _onNavigate),
-          ),
-        if (_active == AppSection.importacao)
-          MaterialPage(
-            key: const ValueKey('import'),
-            child: ImportScreen(controller: _importController, onNavigate: _onNavigate),
-          ),
       ],
       onDidRemovePage: (page) {
         setState(() => _active = AppSection.dashboard);
