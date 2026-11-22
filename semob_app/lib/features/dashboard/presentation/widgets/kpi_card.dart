@@ -29,6 +29,7 @@ class KpiCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
+      height: 150,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: const Color(0xFFDCDCDC),

@@ -55,7 +55,7 @@ class DashboardScreen extends StatelessWidget {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                           )
-                        : const Icon(Icons.sync, color: AppColors.textPrimary),
+                        : const Icon(Icons.sync, color: Colors.white),
                     onPressed: controller.isSyncing ? null : controller.sync,
                   ),
                 ),

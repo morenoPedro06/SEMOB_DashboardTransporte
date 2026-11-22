@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
 
 enum AppSection { dashboard, comparacao, importacao }
 
