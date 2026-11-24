@@ -113,7 +113,6 @@ class _DashboardBody extends StatelessWidget {
             'Secretaria de Mobilidade Urbana · ${controller.syncStatusMessage}',
             style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
           ),
-          SizedBox(height: compact ? 20 : 28),
           if (compact)
             GridView.count(
               crossAxisCount: 2,
