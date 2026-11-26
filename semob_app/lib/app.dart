@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:semob_app/features/dashboard/presentation/comparacao_screen.dart';
 import 'application/services/semob_sync_application_service.dart';
 import 'core/design/app_colors.dart';
 import 'core/design/app_nav_bar.dart';
@@ -91,12 +92,12 @@ class _RootNavigatorState extends State<_RootNavigator> {
     return Navigator(
       pages: [
         MaterialPage(
-          key: const ValueKey('importacao'),
-          child: ImportacaoScreen(controller: _dashboardController, onNavigate: _onNavigate),
+          key: const ValueKey('comparacao'),
+          child: ComparacaoScreen(controller: _dashboardController, onNavigate: _onNavigate),
         ),
       ],
       onDidRemovePage: (page) {
-        setState(() => _active = AppSection.importacao);
+        setState(() => _active = AppSection.comparacao);
       },
     );
   }
