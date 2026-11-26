@@ -7,7 +7,7 @@ import '../../../core/design/glass_card.dart';
 import '../../../core/design/window_size_class.dart';
 import '../domain/dashboard_summary.dart';
 import 'dashboard_controller.dart';
-import 'widgets/importacao_focus_panel.dart';
+import 'widgets/comparacao_grafico_panel.dart';
 
 /// View "burra": escuta o DashboardController e desenha. Nenhum cálculo,
 /// nenhuma leitura de serviço/repositório acontece aqui.
@@ -140,7 +140,7 @@ class _DashboardBody extends StatelessWidget {
                       height: compact ? 520 : 630,
                       child: GlassCard(
                         padding: const EdgeInsets.all(24),
-                        child: ImportacaoFocusPanel(),
+                        child: ComparacaoGraficoPanel(),
                       ),
                     ),
                   ],
@@ -155,9 +155,7 @@ class _DashboardBody extends StatelessWidget {
                       height: compact ? 520 : 630,
                       child: GlassCard(
                         padding: const EdgeInsets.all(24),
-                        child: const Center(
-                          child: Text('Conteúdo da segunda coluna'),
-                        ),
+                        child: ComparacaoGraficoPanel(),
                       ),
                     ),
                   ],
