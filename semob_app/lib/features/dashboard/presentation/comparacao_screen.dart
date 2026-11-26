@@ -8,6 +8,7 @@ import '../../../core/design/window_size_class.dart';
 import '../domain/dashboard_summary.dart';
 import 'dashboard_controller.dart';
 import 'widgets/comparacao_grafico_panel.dart';
+import 'widgets/comparacao_config_panel.dart';
 
 /// View "burra": escuta o DashboardController e desenha. Nenhum cálculo,
 /// nenhuma leitura de serviço/repositório acontece aqui.
@@ -148,14 +149,14 @@ class _DashboardBody extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                flex: 3,
+                flex: 4,
                 child: Column(
                   children: [
                     SizedBox(
                       height: compact ? 520 : 630,
                       child: GlassCard(
                         padding: const EdgeInsets.all(24),
-                        child: ComparacaoGraficoPanel(),
+                        child: ComparacaoConfigPanel(),
                       ),
                     ),
                   ],
