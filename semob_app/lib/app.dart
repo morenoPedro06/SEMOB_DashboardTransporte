@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
 import 'application/services/semob_sync_application_service.dart';
 import 'core/design/app_colors.dart';
 import 'core/design/app_nav_bar.dart';
 import 'domain/entities/semob_entities.dart';
-
+import 'features/login/presentation/login_screen.dart';
 import 'features/dashboard/presentation/dashboard_controller.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
 import 'features/dashboard/presentation/importacao_screen.dart';
@@ -75,6 +76,7 @@ class _RootNavigatorState extends State<_RootNavigator> {
   late final _dashboardController = DashboardController(service: _service);
 
   AppSection _active = AppSection.importacao;
+  bool _isLoggedIn = false;
 
   void _onNavigate(AppSection section) => setState(() => _active = section);
 
@@ -88,11 +90,24 @@ class _RootNavigatorState extends State<_RootNavigator> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_isLoggedIn) {
+      return LoginScreen(
+        onLogin: () {
+          setState(() {
+            _isLoggedIn = true;
+          });
+        },
+      );
+    }
+
     return Navigator(
       pages: [
         MaterialPage(
           key: const ValueKey('importacao'),
-          child: ImportacaoScreen(controller: _dashboardController, onNavigate: _onNavigate),
+          child: ImportacaoScreen(
+            controller: _dashboardController,
+            onNavigate: _onNavigate,
+          ),
         ),
       ],
       onDidRemovePage: (page) {
