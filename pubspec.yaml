@@ -1,0 +1,25 @@
+name: semob_etl_api
+description: A sample command-line application.
+version: 1.0.0
+# repository: https://github.com/my_org/my_repo
+
+environment:
+  sdk: ^3.12.2
+
+# Add regular dependencies here.
+dependencies:
+  crypto: ^3.0.8
+  fixnum: ^1.1.1
+  html: ^0.15.7
+  http: ^1.6.0
+  mime: ^2.1.0
+  mongo_dart: ^0.10.10
+  path: ^1.9.0
+  pointycastle: ^4.0.0
+  shelf: ^1.4.3
+  shelf_multipart: ^2.0.2
+  shelf_router: ^1.1.5
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

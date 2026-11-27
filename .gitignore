@@ -1,0 +1,9 @@
+# https://dart.dev/tools/private-files
+# Created by `dart pub`
+.dart_tool/
+
+# Segredos: nunca versionar
+.env
+segredos/
+*.enc
+emails_allowlist.json
