@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/design/app_colors.dart';
 
 class ComparacaoConfigPanel extends StatefulWidget {
@@ -9,8 +10,11 @@ class ComparacaoConfigPanel extends StatefulWidget {
 }
 
 class _ComparacaoConfigPanelState extends State<ComparacaoConfigPanel> {
-
-  final List<String> _opcoesGrafico = ['Gráfico de barras', 'Gráfico de colunas', 'Gráfico de setores'];
+  final List<String> _opcoesGrafico = [
+    'Gráfico de barras',
+    'Gráfico de colunas',
+    'Gráfico de setores',
+  ];
   final List<String> _opcoesEixoX = ['Item A', 'Item B', 'Item C'];
   final List<String> _opcoesEixoY = ['Período 1', 'Período 2', 'Período 3'];
 
@@ -50,7 +54,7 @@ class _ComparacaoConfigPanelState extends State<ComparacaoConfigPanel> {
           },
         ),
 
-        const SizedBox(height: 20), // Espaçamento entre os dropdowns
+        const SizedBox(height: 20),
 
         _buildDropdown(
           titulo: 'Eixo Horizontal',
@@ -61,7 +65,7 @@ class _ComparacaoConfigPanelState extends State<ComparacaoConfigPanel> {
           },
         ),
 
-        const SizedBox(height: 20), // Espaçamento entre os dropdowns
+        const SizedBox(height: 20),
 
         _buildDropdown(
           titulo: 'Eixo Vertical',
@@ -70,6 +74,40 @@ class _ComparacaoConfigPanelState extends State<ComparacaoConfigPanel> {
           onChanged: (novoValor) {
             setState(() => _ySelecionado = novoValor);
           },
+        ),
+
+        const SizedBox(height: 60),
+
+        SizedBox(
+          width: double.infinity,
+          height: 48,
+          child: ElevatedButton.icon(
+            onPressed: () {
+              // Coloque aqui a ação de download
+            },
+            icon: const Icon(
+              Icons.download_rounded,
+              color: Colors.white,
+              size: 20,
+            ),
+            label: const Text(
+              'Baixar',
+              style: TextStyle(
+                fontFamily: 'Lexend',
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF405E9D),
+              foregroundColor: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
         ),
       ],
     );
@@ -107,20 +145,18 @@ class _ComparacaoConfigPanelState extends State<ComparacaoConfigPanel> {
           decoration: InputDecoration(
             filled: true,
             fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
             ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: Colors.grey.shade300),
             ),
           ),
           items: opcoes.map((String valor) {
-            return DropdownMenuItem<String>(
-              value: valor,
-              child: Text(valor),
-            );
+            return DropdownMenuItem<String>(value: valor, child: Text(valor));
           }).toList(),
           onChanged: onChanged,
         ),
