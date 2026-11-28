@@ -51,6 +51,23 @@ class DetectorTipoRelatorio {
       exigidas: {'Fx_Hor', 'Nr_Veiculos', 'Nr_Viagens'},
       proibidas: {'Linha'},
     ),
+        _RegraPorColunas(
+      tipo: TipoRelatorio.viagensRealizadas,
+      exigidas: {'Prefixo', 'inicioRealizado', 'fimRealizado', 'kmImprod'},
+      proibidas: {'inicioProgramado'},
+    ),
+    _RegraPorColunas(
+      tipo: TipoRelatorio.viagensIrregulares,
+      exigidas: {'Atendimento', 'statusSaida', 'statusChegada', 'inicioProgramado'},
+    ),
+    _RegraPorColunas(
+      tipo: TipoRelatorio.saldoCartoes,
+      exigidas: {'Série', 'Saldo Final'},
+    ),
+    _RegraPorColunas(
+      tipo: TipoRelatorio.vendasEUtilizacao,
+      exigidas: {'Total Vendas', 'Total Utilização', 'Crédito Circulante'},
+    ),
   ];
 
   // O resumo por faixa vem ANTES de partidas: "_RESUMO_FXHR_" contém "_FXHR_".

@@ -138,4 +138,30 @@ class Sanitizador {
         String s when _soDigitos.hasMatch(s.trim()) => int.parse(s.trim()),
         _ => throw FormatException('Partida inválida', item),
       };
+
+        // ---------- data dividida em mês e dia ----------
+  static final _mesIso = RegExp(r'^(\d{4})-(\d{2})$');
+
+  /// Monta a data ISO (AAAA-MM-DD) a partir de colunas separadas de mês
+  /// ("2026-08") e dia ("01"), como no relatório de passageiros.
+  /// Devolve `null` para rodapés ("Total Mês") ou dia ausente.
+  static String? converterMesEDiaParaIso(String? mes, String? dia) {
+    final diaLimpo = dia?.trim() ?? '';
+    if (diaLimpo.isEmpty || _ehRodape(diaLimpo)) return null;
+
+    final casamento = _mesIso.firstMatch(mes?.trim() ?? '');
+    if (casamento == null) {
+      throw FormatException('Mês fora do formato AAAA-MM', mes);
+    }
+    final numeroDoDia = int.tryParse(diaLimpo);
+    if (numeroDoDia == null) {
+      throw FormatException('Dia fora do formato numérico', dia);
+    }
+    return _montarIso(
+      int.parse(casamento.group(1)!),
+      int.parse(casamento.group(2)!),
+      numeroDoDia,
+      '$mes-$dia',
+    );
+  }
 }
