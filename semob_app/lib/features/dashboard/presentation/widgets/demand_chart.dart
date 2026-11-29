@@ -190,7 +190,10 @@ class _DemandChartPainter extends CustomPainter {
     }
 
     final labelStyle = TextStyle(color: labelColor, fontSize: 11);
-    for (var i = 0; i < points.length; i++) {
+    // Um rótulo a cada ~34 px no máximo; sem isso, com muitos dias, o texto se sobrepõe.
+    final maxLabels = (chartWidth / 34).floor().clamp(1, points.length);
+    final xLabelEvery = (points.length / maxLabels).ceil().clamp(1, points.length).toInt();
+    for (var i = 0; i < points.length; i += xLabelEvery) {
       final x = leftPad + stepX * i;
       final tp = TextPainter(
         text: TextSpan(text: points[i].label, style: labelStyle),

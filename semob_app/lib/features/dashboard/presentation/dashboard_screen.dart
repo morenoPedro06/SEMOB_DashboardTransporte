@@ -154,6 +154,8 @@ class _DashboardBody extends StatelessWidget {
       ),
     ];
 
+    final scroll =
+        compact || MediaQuery.sizeOf(context).height < _minHeightNoScroll;
     final content = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -193,8 +195,8 @@ class _DashboardBody extends StatelessWidget {
             ),
           SizedBox(height: compact ? 20 : 28),
           _PanelSlot(
-            compact: compact,
-            compactHeight: 520,
+            compact: scroll,
+            compactHeight: compact ? 520 : 480,
             child: GlassCard(
               padding: const EdgeInsets.all(24),
               child: DashboardFocusPanel(
@@ -212,11 +214,15 @@ class _DashboardBody extends StatelessWidget {
     );
     final padding = EdgeInsets.all(compact ? 16 : 24);
     // Desktop/TV: tudo cabe na tela, sem rolagem; o painel ocupa o que sobra.
-    return compact
+    return scroll
         ? SingleChildScrollView(padding: padding, child: content)
         : Padding(padding: padding, child: content);
   }
 }
+
+/// Altura mínima da janela para o layout desktop sem rolagem. Abaixo disso o
+/// painel ficaria espremido, então a página volta a rolar.
+const _minHeightNoScroll = 760.0;
 
 /// No celular o painel tem altura fixa (a página rola); no desktop ele
 /// preenche o espaço restante da tela.

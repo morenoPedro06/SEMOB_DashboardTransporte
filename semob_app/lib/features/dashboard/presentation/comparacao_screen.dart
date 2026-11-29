@@ -119,6 +119,10 @@ class ComparacaoScreen extends StatelessWidget {
   }
 }
 
+/// Altura mínima da janela para o layout desktop sem rolagem; abaixo disso a
+/// página rola, para o gráfico não ficar espremido.
+const _minHeightNoScroll = 760.0;
+
 class _Body extends StatelessWidget {
   const _Body({
     required this.compact,
@@ -136,6 +140,8 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scroll =
+        compact || MediaQuery.sizeOf(context).height < _minHeightNoScroll;
     final header = <Widget>[
       Text(
         'Comparativo entre meses',
@@ -180,7 +186,7 @@ class _Body extends StatelessWidget {
     );
     final padding = EdgeInsets.all(compact ? 16 : 24);
 
-    if (compact) {
+    if (scroll) {
       return SingleChildScrollView(
         padding: padding,
         child: Column(

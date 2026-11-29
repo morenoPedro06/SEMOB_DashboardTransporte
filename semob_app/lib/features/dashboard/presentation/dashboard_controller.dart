@@ -57,8 +57,12 @@ final class DashboardController extends ChangeNotifier {
     );
   }
 
-  List<DemandPoint> get demand =>
-      _records.map(DemandPoint.fromRecord).toList();
+  /// Série de demanda: só dias com passageiros. Dias que têm apenas viagens
+  /// ou km (sem relatório de passageiros) virariam um "0" enganoso no gráfico.
+  List<DemandPoint> get demand => _records
+      .where((r) => r.passageiros.total > 0)
+      .map(DemandPoint.fromRecord)
+      .toList();
 
   List<LineSummaryItem> get lines =>
       service.filteredLineRecords.map(LineSummaryItem.fromRecord).toList();
