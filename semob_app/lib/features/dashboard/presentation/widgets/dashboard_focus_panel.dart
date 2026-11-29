@@ -1,0 +1,230 @@
+import 'package:flutter/material.dart';
+import '../../../../core/design/app_colors.dart';
+import '../../domain/dashboard_summary.dart';
+import '../dashboard_controller.dart';
+import 'demand_chart.dart';
+import 'line_summary_list.dart';
+
+/// O painel único de vidro que concentra "Demanda de passageiros" e "Por
+/// linha" (antes dois cartões Material separados). O usuário alterna qual
+/// das duas visões quer ver através do toggle no cabeçalho — os dados são
+/// os mesmos, lidos uma única vez pela ViewModel (DashboardController).
+class DashboardFocusPanel extends StatelessWidget {
+  const DashboardFocusPanel({
+    super.key,
+    required this.focus,
+    required this.onFocusChanged,
+    required this.summary,
+    required this.demand,
+    required this.lines,
+    required this.excludeWeekends,
+    required this.onExcludeWeekendsChanged,
+  });
+
+  final DashboardFocus focus;
+  final ValueChanged<DashboardFocus> onFocusChanged;
+  final DashboardSummary summary;
+  final List<DemandPoint> demand;
+  final List<LineSummaryItem> lines;
+  final bool excludeWeekends;
+  final ValueChanged<bool> onExcludeWeekendsChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Expanded(
+              child: Text(
+                'Demanda e desempenho por linha',
+                style: TextStyle(
+                  fontFamily: 'Lexend',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ),
+            _FocusToggle(focus: focus, onChanged: onFocusChanged),
+          ],
+        ),
+        const SizedBox(height: 18),
+        if (focus == DashboardFocus.grafico)
+          Expanded(
+            child: _GraficoView(
+              summary: summary,
+              demand: demand,
+              excludeWeekends: excludeWeekends,
+              onExcludeWeekendsChanged: onExcludeWeekendsChanged,
+            ),
+          )
+        else
+          Expanded(child: SingleChildScrollView(child: LineSummaryList(lines: lines, onGlass: true))),
+      ],
+    );
+  }
+}
+
+class _FocusToggle extends StatelessWidget {
+  const _FocusToggle({required this.focus, required this.onChanged});
+
+  final DashboardFocus focus;
+  final ValueChanged<DashboardFocus> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _FocusButton(
+            icon: Icons.show_chart_rounded,
+            label: 'Gráfico',
+            selected: focus == DashboardFocus.grafico,
+            onTap: () => onChanged(DashboardFocus.grafico),
+          ),
+          _FocusButton(
+            icon: Icons.table_rows_rounded,
+            label: 'Por linha',
+            selected: focus == DashboardFocus.porLinha,
+            onTap: () => onChanged(DashboardFocus.porLinha),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FocusButton extends StatelessWidget {
+  const _FocusButton({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(7),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFFFFFFFF) : Colors.transparent,
+          borderRadius: BorderRadius.circular(7),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: AppColors.textPrimary),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GraficoView extends StatelessWidget {
+  const _GraficoView({
+    required this.summary,
+    required this.demand,
+    required this.excludeWeekends,
+    required this.onExcludeWeekendsChanged,
+  });
+
+  final DashboardSummary summary;
+  final List<DemandPoint> demand;
+  final bool excludeWeekends;
+  final ValueChanged<bool> onExcludeWeekendsChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: _StatChip(label: 'Total', value: summary.totalPassageiros, color: AppColors.chartOnGlassTotal)),
+            const SizedBox(width: 12),
+            Expanded(child: _StatChip(label: 'Pagantes', value: summary.totalPagantes, color: AppColors.chartOnGlassPagantes)),
+            const SizedBox(width: 12),
+            Expanded(child: _StatChip(label: 'Gratuidade', value: summary.gratuidades, color: AppColors.chartOnGlassGratuidade)),
+            const SizedBox(width: 12),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Switch(value: excludeWeekends, onChanged: onExcludeWeekendsChanged),
+                const Text('Sem fins de semana', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Expanded(
+          child: DemandChart(points: demand, onGlass: true, showValueLabels: true),
+        ),
+      ],
+    );
+  }
+}
+
+class _StatChip extends StatelessWidget {
+  const _StatChip({required this.label, required this.value, required this.color});
+
+  final String label;
+  final int value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+            const SizedBox(width: 6),
+            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textMuted, letterSpacing: 0.4)),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value.toString(),
+          style: const TextStyle(
+            fontFamily: 'Lexend',
+            fontWeight: FontWeight.w700,
+            fontSize: 22,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ],
+    );
+  }
+}
