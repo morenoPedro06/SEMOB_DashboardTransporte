@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../core/design/app_colors.dart';
+import '../../../../core/design/horizontal_scroll_area.dart';
 import '../comparacao_controller.dart';
 
 /// Gráfico de dois meses lado a lado por dia do mês (barras ou linhas).
@@ -15,8 +16,11 @@ class ComparacaoChart extends StatelessWidget {
     required this.kind,
     required this.colorA,
     required this.colorB,
+    this.scrollable = false,
   });
 
+  /// Celular: cada dia do mês ganha largura mínima e o gráfico rola de lado.
+  final bool scrollable;
   final Map<int, double> seriesA;
   final Map<int, double> seriesB;
   final CompareChartKind kind;
@@ -25,11 +29,18 @@ class ComparacaoChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final days = [...seriesA.keys, ...seriesB.keys];
+    final lastDay = days.isEmpty ? 0 : days.reduce(math.max);
     return Semantics(
       label: 'Gráfico comparando dois meses por dia',
-      child: CustomPaint(
-        size: Size.infinite,
-        painter: _ChartPainter(seriesA, seriesB, kind, colorA, colorB),
+      child: HorizontalScrollArea(
+        enabled: scrollable,
+        itemCount: lastDay,
+        pxPerItem: 34,
+        child: CustomPaint(
+          size: Size.infinite,
+          painter: _ChartPainter(seriesA, seriesB, kind, colorA, colorB),
+        ),
       ),
     );
   }

@@ -117,6 +117,7 @@ class _DashboardBody extends StatelessWidget {
         muted: summary.variacaoPassageirosPercentual == null,
         valueFontSize: compact ? 24 : 34,
         onGlass: true,
+        compact: compact,
       ),
       KpiCard(
         label: 'Cumprimento de viagens (FCV)',
@@ -127,6 +128,7 @@ class _DashboardBody extends StatelessWidget {
         muted: summary.fcvPercentual == null,
         valueFontSize: compact ? 24 : 34,
         onGlass: true,
+        compact: compact,
       ),
       KpiCard(
         label: 'Km improdutivo',
@@ -143,6 +145,7 @@ class _DashboardBody extends StatelessWidget {
         trendPositive: (summary.pctKmImprodutivo ?? 0) <= 5.5,
         valueFontSize: compact ? 24 : 34,
         onGlass: true,
+        compact: compact,
       ),
       KpiCard(
         label: 'IPK (passageiros/km)',
@@ -151,6 +154,7 @@ class _DashboardBody extends StatelessWidget {
         muted: summary.ipk == null,
         valueFontSize: compact ? 24 : 34,
         onGlass: true,
+        compact: compact,
       ),
     ];
 
@@ -181,7 +185,7 @@ class _DashboardBody extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 1.55,
+              mainAxisExtent: 150,
               children: [for (final kpi in kpis) GlassCard(padding: EdgeInsets.zero, child: kpi)],
             )
           else
@@ -196,10 +200,11 @@ class _DashboardBody extends StatelessWidget {
           SizedBox(height: compact ? 20 : 28),
           _PanelSlot(
             compact: scroll,
-            compactHeight: compact ? 520 : 480,
+            compactHeight: compact ? 640 : 480,
             child: GlassCard(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.all(compact ? 16 : 24),
               child: DashboardFocusPanel(
+                compact: compact,
                 focus: controller.focus,
                 onFocusChanged: controller.setFocus,
                 summary: summary,

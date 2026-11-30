@@ -181,8 +181,8 @@ class _Body extends StatelessWidget {
       ),
     );
     final chart = GlassCard(
-      padding: const EdgeInsets.all(24),
-      child: ComparacaoGraficoPanel(controller: comparacao),
+      padding: EdgeInsets.all(compact ? 16 : 24),
+      child: ComparacaoGraficoPanel(controller: comparacao, compact: compact),
     );
     final padding = EdgeInsets.all(compact ? 16 : 24);
 
@@ -195,7 +195,8 @@ class _Body extends StatelessWidget {
             ...header,
             config,
             const SizedBox(height: 12),
-            SizedBox(height: 440, child: chart),
+            // Celular: o painel cresce com o conteúdo (gráfico com altura própria).
+            if (compact) chart else SizedBox(height: 440, child: chart),
           ],
         ),
       );

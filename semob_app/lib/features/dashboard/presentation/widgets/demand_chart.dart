@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/design/app_colors.dart';
+import '../../../../core/design/horizontal_scroll_area.dart';
 import '../../domain/dashboard_summary.dart';
 
 /// Gráfico de linha com 3 curvas (RF07: total, pagantes, gratuidade).
@@ -16,8 +17,11 @@ class DemandChart extends StatelessWidget {
     required this.points,
     this.onGlass = false,
     this.showValueLabels = false,
+    this.scrollable = false,
   });
 
+  /// Celular: cada dia ganha largura mínima e o gráfico rola na horizontal.
+  final bool scrollable;
   final List<DemandPoint> points;
   final bool onGlass;
   final bool showValueLabels;
@@ -33,7 +37,11 @@ class DemandChart extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: CustomPaint(
+          child: HorizontalScrollArea(
+            enabled: scrollable,
+            itemCount: points.length,
+            pxPerItem: 44,
+            child: CustomPaint(
             painter: _DemandChartPainter(
               points: points,
               totalColor: totalColor,
@@ -45,6 +53,7 @@ class DemandChart extends StatelessWidget {
               showValueLabels: showValueLabels,
             ),
             child: const SizedBox.expand(),
+          ),
           ),
         ),
         const SizedBox(height: 10),

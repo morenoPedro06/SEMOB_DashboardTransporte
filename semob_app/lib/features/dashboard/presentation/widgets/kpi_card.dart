@@ -13,6 +13,7 @@ class KpiCard extends StatelessWidget {
     this.valueFontSize = 34,
     this.onGlass = false,
     this.muted = false,
+    this.compact = false,
   });
 
   final String label;
@@ -26,6 +27,9 @@ class KpiCard extends StatelessWidget {
   /// Sem dados para este indicador: texto da tendência em cinza neutro.
   final bool muted;
 
+  /// Celular: menos padding e rótulo menor, para caber em tela estreita.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final valueColor = const Color(0xFF111111);
@@ -34,7 +38,7 @@ class KpiCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: 150,
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(compact ? 14 : 20),
       decoration: BoxDecoration(
         color: const Color(0xFFDCDCDC),
         borderRadius: BorderRadius.circular(9),
@@ -52,9 +56,9 @@ class KpiCard extends StatelessWidget {
           Text(
             label.toUpperCase(),
             style: TextStyle(
-              fontSize: 12,
+              fontSize: compact ? 11 : 12,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
+              letterSpacing: compact ? 0.3 : 0.5,
               color: labelColor,
             ),
           ),

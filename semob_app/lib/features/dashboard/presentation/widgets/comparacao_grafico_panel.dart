@@ -7,9 +7,23 @@ import 'comparacao_chart.dart';
 
 /// Resumo (total A, total B, variação), legenda e gráfico da comparação.
 class ComparacaoGraficoPanel extends StatelessWidget {
-  const ComparacaoGraficoPanel({super.key, required this.controller});
+  const ComparacaoGraficoPanel({
+    super.key,
+    required this.controller,
+    this.compact = false,
+  });
 
   final ComparacaoController controller;
+
+  /// Celular: o painel cresce com o conteúdo e o gráfico tem altura própria,
+  /// em vez de dividir uma altura fixa com os totais (que o espremia).
+  final bool compact;
+
+  static const _compactChartHeight = 300.0;
+
+  Widget _fill(Widget child) => compact
+      ? SizedBox(height: _compactChartHeight, child: child)
+      : Expanded(child: child);
 
   static const colorA = AppColors.chartOnGlassTotal;
   static const colorB = AppColors.chartOnGlassGratuidade;
@@ -22,6 +36,7 @@ class ComparacaoGraficoPanel extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
       children: [
         Text(
           '${controller.metric.label}: ${controller.labelA} × ${controller.labelB}',
@@ -34,8 +49,8 @@ class ComparacaoGraficoPanel extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Wrap(
-          spacing: 32,
-          runSpacing: 8,
+          spacing: compact ? 24 : 32,
+          runSpacing: 10,
           children: [
             _Stat(
               color: colorA,
@@ -86,8 +101,8 @@ class ComparacaoGraficoPanel extends StatelessWidget {
           ),
         const SizedBox(height: 16),
         if (!controller.metricHasData)
-          Expanded(
-            child: Center(
+          _fill(
+            Center(
               child: Text(
                 'Há dados de ${controller.metric.label.toLowerCase()} em menos de dois meses.\n'
                 'Importe os relatórios que faltam ou escolha outro indicador.',
@@ -97,15 +112,16 @@ class ComparacaoGraficoPanel extends StatelessWidget {
             ),
           )
         else
-        Expanded(
-          child: ComparacaoChart(
-            seriesA: controller.seriesA,
-            seriesB: controller.seriesB,
-            kind: controller.chart,
-            colorA: colorA,
-            colorB: colorB,
+          _fill(
+            ComparacaoChart(
+              seriesA: controller.seriesA,
+              seriesB: controller.seriesB,
+              kind: controller.chart,
+              colorA: colorA,
+              colorB: colorB,
+              scrollable: compact,
+            ),
           ),
-        ),
         const SizedBox(height: 8),
         if (controller.metricHasData)
         const Center(
